@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyRequest } from 'fastify'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { all, get, run, tx, parseJson } from '../db.ts'
-import { HttpError, uuid, nowIso, randomToken, randomPairCode, sha256hex, hmac, safeEqual, rateLimit, requireString, optionalString } from '../util.ts'
+import { HttpError, uuid, nowIso, randomToken, randomPairCode, sha256hex, hmac, safeEqual, rateLimit, clientIp, requireString, optionalString } from '../util.ts'
 import { requireAuth, requirePermission, requireOrg, audit, notify, orgSettings, inLocationScope, type AuthContext } from '../auth.ts'
 import { STORAGE_DIR } from '../db.ts'
 import {
@@ -297,7 +297,7 @@ export default async function deviceRoutes(app: FastifyInstance) {
 
   // ================= DEVICE API (bootstrap + authenticated) =================
   app.post('/api/v1/device/pairing-sessions', async (req) => {
-    rateLimit(`pair-new:${req.ip}`, 40, 60_000)
+    rateLimit(`pair-new:${clientIp(req)}`, 40, 60_000)
     const b = req.body as any
     const platform = {
       platform: optionalString(b?.platform, 40) || 'web',

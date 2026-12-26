@@ -13,6 +13,7 @@ import contentRoutes from './routes/content.ts'
 import deviceRoutes from './routes/devices.ts'
 import opsRoutes from './routes/ops.ts'
 import { startWorker } from './worker.ts'
+import { seedDemoOwner } from './seed.ts'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const platformRoot = join(here, '..', '..', '..')
@@ -23,6 +24,8 @@ const app = Fastify({
   logger: { level: process.env.LOG_LEVEL || 'info' },
   bodyLimit: 2 * 1024 * 1024,
   genReqId: () => randomUUID(),
+  // Keep off: Railway does not keep a fixed hop count. Rate limits use clientIp() (util.ts),
+  // which reads X-Real-IP only when VF_TRUST_PROXY=true.
   trustProxy: false,
 })
 
@@ -107,6 +110,7 @@ app.setNotFoundHandler((req, reply) => {
   return reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Not found.' } })
 })
 
+seedDemoOwner(app.log)
 await app.listen({ port: PORT, host: HOST })
 startWorker()
 app.log.info(`Velocity Forze Digital Signage API listening on http://${HOST}:${PORT} (dashboard: /app/, player: /player/)`)

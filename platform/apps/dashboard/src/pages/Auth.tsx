@@ -51,7 +51,7 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
       <div className="auth-panel">
         <form className="auth-card" onSubmit={submit} noValidate>
           <h2>{mode === 'signin' ? 'Sign in to your workspace' : 'Create your workspace'}</h2>
-          <p className="muted">{mode === 'signin' ? 'Use your email and password.' : 'Start with one outlet. You can add more later.'}</p>
+          <p className="muted">{mode === 'signin' ? 'Use your email or login ID and password.' : 'Start with one outlet. You can add more later.'}</p>
           {error ? <div className="form-error" role="alert">{error}</div> : null}
           {mode === 'signup' ? (
             <>
@@ -64,7 +64,7 @@ export default function AuthPage({ mode }: { mode: 'signin' | 'signup' }) {
               <label className="field"><span className="field-label">Timezone</span><select className="input" value={form.timezone} onChange={(e) => set('timezone', e.target.value)}><option value="Asia/Kolkata">Asia/Kolkata (India)</option><option value="Asia/Dubai">Asia/Dubai</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option><option value="UTC">UTC</option></select></label>
             </>
           ) : null}
-          <label className="field"><span className="field-label">Work email</span><input className="input" type="email" autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} required /></label>
+          <label className="field"><span className="field-label">{mode === 'signin' ? 'Email or login ID' : 'Work email'}</span><input className="input" type={mode === 'signin' ? 'text' : 'email'} autoComplete={mode === 'signin' ? 'username' : 'email'} value={form.email} onChange={(e) => set('email', e.target.value)} required /></label>
           <label className="field"><span className="field-label">Password</span><input className="input" type="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={form.password} onChange={(e) => set('password', e.target.value)} required minLength={8} /></label>
           {mfaRequired ? (
             <label className="field"><span className="field-label">Authenticator code or recovery code</span><input className="input" value={code} onChange={(e) => setCode(e.target.value)} autoFocus placeholder="6-digit code" required /></label>

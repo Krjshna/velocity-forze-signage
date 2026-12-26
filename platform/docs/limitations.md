@@ -21,7 +21,7 @@ These are real gaps in this codebase. Do not market or promise them as available
 
 - **Local deployment profile only.** One Node process with SQLite and local disk files. No managed PostgreSQL, object storage, CDN, load balancer, multi-instance support, or infrastructure-as-code. Running two API instances against the same SQLite file is not supported.
 - **Worker runs in-process.** Timed availability restore and offline alerts run inside the API process every 30 seconds. If the API is down, no ticks run; missed restores run on the next tick after start. A crash mid-tick is covered by transactions only per database call, not across the whole tick (each step is idempotent or re-evaluated).
-- **Rate limiting is in-memory.** It resets on restart and does not coordinate across instances.
+- **Rate limiting is in-memory.** It resets on restart and does not coordinate across instances. Behind the Railway proxy (`VF_TRUST_PROXY=true`) limits are keyed per visitor IP from `X-Real-IP`; callers that share one public IP share one limit. Without the flag, the socket address is used and forwarded headers are ignored.
 - **No TLS or domain setup.** Local profile serves plain HTTP on 127.0.0.1. Before exposing to devices: reverse proxy with HTTPS, set `VF_APP_SECRET` and `VF_COOKIE_SECURE=true`. Weak fallback secret is used if `VF_APP_SECRET` is unset.
 - **Single origin assumption.** Dashboard and player are served from the same origin as the API. If you host them separately, cookies (`SameSite`), CSRF, CSP and fetch base URLs need configuration that is not implemented.
 - **No email sending.** Invitations return a copyable link; notifications are in-app only. Password reset by email is not built (owners can invite again / members change their own password).

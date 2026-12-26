@@ -21,6 +21,7 @@ RUN npm run build
 ENV PORT=8080 \
     HOST=0.0.0.0 \
     VF_COOKIE_SECURE=true \
+    VF_TRUST_PROXY=true \
     VF_DATA_DIR=/data/data \
     VF_STORAGE_DIR=/data/storage
 EXPOSE 8080

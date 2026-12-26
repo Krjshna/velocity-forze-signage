@@ -1,4 +1,5 @@
 import crypto from 'node:crypto'
+import { isIP } from 'node:net'
 
 export class HttpError extends Error {
   status: number
@@ -107,6 +108,43 @@ export function rateLimit(key: string, limit: number, windowMs: number): void {
   cur.count++
   if (cur.count > limit) throw new HttpError(429, 'RATE_LIMITED', 'Too many requests. Please wait and try again.')
   if (buckets.size > 10000) for (const [k, v] of buckets) if (v.resetAt < now) buckets.delete(k)
+}
+
+// ---- Client IP behind a proxy ----
+// Railway's public edge overwrites X-Real-IP and X-Forwarded-For on every request and sets
+// X-Real-IP to the visitor's address. Railway does not keep a fixed number of proxy hops, so
+// Fastify's trustProxy stays off and X-Real-IP is read here, only when VF_TRUST_PROXY=true.
+// With VF_TRUST_PROXY unset, forwarded headers are ignored and the socket address is used.
+const TRUST_PROXY = /^(1|true|yes)$/i.test(process.env.VF_TRUST_PROXY || '')
+
+export function normalizeIp(value: unknown): string | null {
+  if (typeof value !== 'string') return null
+  let v = value.trim()
+  if (!v) return null
+  if (v.startsWith('[')) {
+    const end = v.indexOf(']')
+    if (end === -1) return null
+    v = v.slice(1, end)
+  }
+  if (v.toLowerCase().startsWith('::ffff:')) v = v.slice(7)
+  const zone = v.indexOf('%')
+  if (zone !== -1) v = v.slice(0, zone)
+  if (isIP(v)) return v.toLowerCase()
+  const v4WithPort = /^(\d{1,3}(?:\.\d{1,3}){3}):\d+$/.exec(v)
+  if (v4WithPort && isIP(v4WithPort[1]) === 4) return v4WithPort[1]
+  return null
+}
+
+/** IP address of the caller. Use it as the key for per-user rate limits. */
+export function clientIp(req: any): string {
+  const socketIp = normalizeIp(req?.socket?.remoteAddress) || normalizeIp(req?.ip) || 'unknown'
+  if (!TRUST_PROXY) return socketIp
+  const headers = req?.headers || {}
+  const realIp = normalizeIp(String(headers['x-real-ip'] ?? '').split(',')[0])
+  if (realIp) return realIp
+  // Fallback when X-Real-IP is absent: the edge replaces X-Forwarded-For, so the first entry is the client.
+  const forwardedIp = normalizeIp(String(headers['x-forwarded-for'] ?? '').split(',')[0])
+  return forwardedIp || socketIp
 }
 
 export function requireString(value: any, name: string, max = 200): string {

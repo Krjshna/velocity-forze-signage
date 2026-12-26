@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify'
 import { all, get, run } from '../db.ts'
 import {
-  HttpError, uuid, nowIso, hashPassword, verifyPassword, randomToken, sha256hex, rateLimit,
+  HttpError, uuid, nowIso, hashPassword, verifyPassword, randomToken, sha256hex, rateLimit, clientIp,
   requireString, optionalString, isValidEmail, isValidTimezone, base32Encode, verifyTotp,
 } from '../util.ts'
 import crypto from 'node:crypto'
@@ -27,7 +27,7 @@ export default async function accountRoutes(app: FastifyInstance) {
   // ---------- Auth ----------
   app.post('/api/v1/auth/signup', async (req, reply) => {
     const b = req.body as any
-    rateLimit(`signup:${req.ip}`, 10, 3600_000)
+    rateLimit(`signup:${clientIp(req)}`, 10, 3600_000)
     const name = requireString(b?.name, 'Name', 120)
     const email = requireString(b?.email, 'Email', 200).toLowerCase()
     if (!isValidEmail(email)) throw new HttpError(422, 'VALIDATION_ERROR', 'Enter a valid email address.', { field: 'email' })
@@ -57,7 +57,7 @@ export default async function accountRoutes(app: FastifyInstance) {
     const b = req.body as any
     const email = requireString(b?.email, 'Email', 200).toLowerCase()
     rateLimit(`signin:${email}`, 10, 300_000)
-    rateLimit(`signin-ip:${req.ip}`, 30, 300_000)
+    rateLimit(`signin-ip:${clientIp(req)}`, 30, 300_000)
     const user = get('SELECT * FROM users WHERE email = ?', email)
     const valid = user && verifyPassword(String(b?.password || ''), user.password_hash)
     if (!user || !valid) throw new HttpError(401, 'INVALID_CREDENTIALS', 'Email or password is incorrect.')

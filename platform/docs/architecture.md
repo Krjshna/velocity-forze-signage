@@ -46,7 +46,7 @@ Three separately built artifacts (`apps/dashboard`, `apps/player-web`, `apps/api
 | Database | `node:sqlite` (`DatabaseSync`), WAL, foreign keys, `apps/api/data/signage.db` | Managed PostgreSQL. SQL is plain; move `db.ts` to a pool and translate `?` placeholders / `INSERT OR IGNORE` |
 | Media storage | Local folder `apps/api/storage/objects/...`, streamed only through authenticated routes | Private S3-compatible bucket + signed short-lived URLs or a streaming proxy; keep the same asset IDs and SHA-256 |
 | Worker | In-process `setInterval` tick every 30 s (`worker.ts`) + synchronous release compilation | Separate worker process; releases are already transactional; move periodic jobs to a queue with idempotent handlers |
-| Rate limiting | In-memory fixed window (`util.ts`) | Redis or gateway-level limiting |
+| Rate limiting | In-memory fixed window (`util.ts`); keyed on the client IP from `X-Real-IP` when `VF_TRUST_PROXY=true` (Railway edge), else the socket address | Redis or gateway-level limiting |
 | Sessions | Server-side `sessions` table, HttpOnly `vf_session` cookie | Same; add secure cookie (`VF_COOKIE_SECURE=true`) |
 | Device auth | HMAC-signed bearer token bound to screen id and server secret; token hash stored on the screen row | Same, with a KMS-held secret; optionally short-lived refresh |
 | Email | Not configured. Invitations return a single-use path the inviter copies | Transactional email provider for invitations and alerts |
@@ -106,7 +106,7 @@ The static marketing site in the repository root is not part of this platform.
 - **Tenant isolation:** every dashboard query filters by the active organisation from `X-Org-Id` (validated against the caller's memberships). Cross-organisation resource ids return 404. The smoke test asserts cross-tenant 404s.
 - **Sessions:** random session token stored hashed; cookie `vf_session` is HttpOnly, SameSite=Lax, `Secure` when `VF_COOKIE_SECURE=true`. Sign-out and password change revoke sessions.
 - **CSRF:** all non-GET dashboard requests need `X-CSRF-Token` equal to the session's CSRF token; missing or wrong token is 403.
-- **Passwords:** scrypt with per-user salt; minimum length enforced. Sign-in and pairing endpoints are rate-limited.
+- **Passwords:** scrypt with per-user salt; minimum length enforced. Sign-up, sign-in and pairing endpoints are rate-limited. IP keys come from `clientIp()` (`util.ts`): `X-Real-IP` only when `VF_TRUST_PROXY=true`, otherwise the socket address, so forwarded headers cannot bypass limits when no trusted proxy is in front.
 - **MFA:** TOTP (RFC 6238) with recovery codes (hashed). Opt-in per user. `VF_REQUIRE_OWNER_MFA=true` makes owners enrol before other calls succeed. A TV pairing code is never a second factor for dashboard sign-in.
 - **Permissions and scope:** preset roles map to permission keys (`packages/shared/src/permissions.ts`); routes call `requirePermission`. Outlet-scoped members are restricted by `inLocationScope` on screens, menus, availability, price, schedules, reports and exports. See [permissions.md](permissions.md).
 - **Device credentials:** `dt.<screenId>.<hmac>` signed with the server secret; only a hash is stored on the screen; unpairing clears it. Assets are served to a device only when the asset id is in that screen's current manifest. Device tokens are bearer tokens — use HTTPS.
