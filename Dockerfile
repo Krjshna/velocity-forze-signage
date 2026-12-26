@@ -1,7 +1,6 @@
 # Velocity Forze Digital Signage: one container serves the API, the dashboard (/app/) and the player (/player/).
 FROM node:24-slim
 
-ENV NODE_ENV=production
 WORKDIR /app
 
 # Install dependencies first (better layer caching).
@@ -13,9 +12,11 @@ COPY platform/packages/shared/package.json packages/shared/
 COPY platform/packages/renderer/package.json packages/renderer/
 RUN npm ci
 
-# Copy the source and build the dashboard and the player.
+# Copy the source and build the dashboard and the player (needs devDependencies, so NODE_ENV is not production yet).
 COPY platform/ ./
 RUN npm run build
+
+ENV NODE_ENV=production
 
 # Cloud defaults. Set VF_APP_SECRET in the hosting provider. Mount a persistent volume at /data.
 ENV PORT=8080 \
