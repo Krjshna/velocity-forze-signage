@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velocity Forze — Building Technology for What's Next</title>
+  <meta name="description" content="Velocity Forze is a stealth-mode technology company. We build for the future. Currently in stealth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/framework.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+</head>
+<body>
+
+  <!-- ================= PERSISTENT UI ================= -->
+  <!-- No traditional navbar. Subtle top-left logo mark + top-right Contact + faint side rail. -->
+  <header class="vf-persistent">
+    <div class="vf-persistent-inner">
+      <a href="#hero" class="vf-brand-mark" aria-label="Velocity Forze">
+        <img class="vf-logo" src="assets/img/logo-card.jpg" alt="Velocity Forze" width="30" height="30" loading="eager" />
+        <span class="vf-brand-word">VELOCITY FORZ</span>
+      </a>
+      <a href="#contact" class="vf-anchor-contact" data-vf-scroll>Contact</a>
+      <ol class="vf-rail" aria-hidden="true">
+        <li data-vf-rail="01"><span>01</span></li>
+        <li data-vf-rail="02"><span>02</span></li>
+        <li data-vf-rail="03"><span>03</span></li>
+        <li data-vf-rail="04"><span>04</span></li>
+      </ol>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         SECTION 01 — HERO / VELOCITY FORZE
+         Full-screen viewport. Centered logo + tagline + subtle
+         scroll invitation. No product/service/team/about content.
+         ========================================================= -->
+    <section class="vf-hero" id="hero" data-vf-section="01">
+      <div class="vf-hero-back">
+        <div class="vf-hero-grid" aria-hidden="true"></div>
+        <div class="vf-hero-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="container vf-hero-inner">
+        <div class="vf-hero-focus">
+          <div class="vf-hero-logo">
+            <img
+              class="vf-hero-mark"
+              src="assets/img/logo-card.jpg"
+              alt="Velocity Forze"
+              width="220"
+              height="150"
+              loading="eager"
+            />
+          </div>
+
+          <p class="vf-tagline reveal" data-vf-reveal>Building Technology for What's Next.</p>
+
+          <div class="vf-scroll-cue reveal" data-vf-reveal style="--d:.35s">
+            <span class="vf-scroll-text">Scroll to explore</span>
+            <span class="vf-scroll-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 02 — ABOUT VELOCITY FORZE
+         Split composition: logo/visual left, statement right,
+         with EXPLORE ABOUT → opening a full-screen About layer.
+         ========================================================= -->
+    <section class="vf-about" id="about" data-vf-section="02">
+      <div class="vf-about-back">
+        <div class="vf-about-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="container vf-about-grid">
+        <div class="vf-about-visual">
+          <div class="vf-about-mark reveal" data-vf-reveal>
+            <img
+              src="assets/img/logo-card.jpg"
+              alt="Velocity Forze"
+              width="180"
+              height="120"
+              loading="lazy"
+            />
+          </div>
+          <p class="vf-about-caption reveal" data-vf-reveal style="--d:.14s">
+            A mark in motion.
+          </p>
+        </div>
+
+        <div class="vf-about-text">
+          <p class="vf-eyebrow reveal" data-vf-reveal>About Velocity Forze</p>
+          <h2 class="vf-about-heading reveal" data-vf-reveal style="--d:.08s">
+            A stealth-mode startup working on a range of technology solutions for HoReCa and the AI-led industry.
+          </h2>
+
+          <p class="vf-about-body reveal" data-vf-reveal style="--d:.16s">
+            Velocity Forze explores ideas, technology, and real-world problems while building for the future.
+            We are curious, deliberate, and not ready to say more than this yet.
+          </p>
+
+          <button class="vf-cta-primary reveal" data-vf-reveal style="--d:.24s" data-vf-open-about>
+            Explore About
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 — THE TEAM
+         Editorial, four people in order:
+         Founder · Co-Founder · Mentor · Administration / Operations
+         Each expands to a profile.
+         ========================================================= -->
+    <section class="vf-team" id="team" data-vf-section="03">
+      <div class="vf-team-back">
+        <div class="vf-team-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="vf-team-head reveal" data-vf-reveal>
+          <p class="vf-eyebrow">The People Behind Velocity Forze</p>
+          <h2 class="vf-team-heading">The people behind Velocity Forze.</h2>
+          <p class="vf-team-sub">
+            Four people, one early-stage venture. Hover a card to meet them a little closer. Click to expand.
+          </p>
+        </div>
+
+        <div class="vf-team-grid">
+          <!-- 1. Founder -->
+          <article class="vf-person reveal" data-vf-reveal style="--d:.05s" data-vf-person>
+            <button class="vf-person-card" aria-expanded="false" aria-controls="person-1" data-vf-toggle>
+              <div class="vf-person-photo">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+              </div>
+              <div class="vf-person-copy">
+                <p class="vf-person-name">NAME</p>
+                <p class="vf-person-role">Founder</p>
+              </div>
+              <span class="vf-person-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="vf-person-profile" id="person-1" aria-hidden="true">
+              <div class="vf-person-profile-inner">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+                <p class="vf-person-profile-name">NAME</p>
+                <p class="vf-person-profile-role">Founder</p>
+                <p class="vf-person-profile-bio">
+                  Short biography and relevant background to be added once confirmed.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Co-Founder -->
+          <article class="vf-person reveal" data-vf-reveal style="--d:.1s" data-vf-person>
+            <button class="vf-person-card" aria-expanded="false" aria-controls="person-2" data-vf-toggle>
+              <div class="vf-person-photo">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+              </div>
+              <div class="vf-person-copy">
+                <p class="vf-person-name">NAME</p>
+                <p class="vf-person-role">Co-Founder</p>
+              </div>
+              <span class="vf-person-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="vf-person-profile" id="person-2" aria-hidden="true">
+              <div class="vf-person-profile-inner">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+                <p class="vf-person-profile-name">NAME</p>
+                <p class="vf-person-profile-role">Co-Founder</p>
+                <p class="vf-person-profile-bio">
+                  Short biography and relevant background to be added once confirmed.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Mentor -->
+          <article class="vf-person reveal" data-vf-reveal style="--d:.18s" data-vf-person>
+            <button class="vf-person-card" aria-expanded="false" aria-controls="person-3" data-vf-toggle>
+              <div class="vf-person-photo">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+              </div>
+              <div class="vf-person-copy">
+                <p class="vf-person-name">NAME</p>
+                <p class="vf-person-role">Mentor</p>
+              </div>
+              <span class="vf-person-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="vf-person-profile" id="person-3" aria-hidden="true">
+              <div class="vf-person-profile-inner">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+                <p class="vf-person-profile-name">NAME</p>
+                <p class="vf-person-profile-role">Mentor</p>
+                <p class="vf-person-profile-bio">
+                  Short biography and relevant background to be added once confirmed.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Administration / Operations -->
+          <article class="vf-person reveal" data-vf-reveal style="--d:.24s" data-vf-person>
+            <button class="vf-person-card" aria-expanded="false" aria-controls="person-4" data-vf-toggle>
+              <div class="vf-person-photo">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+              </div>
+              <div class="vf-person-copy">
+                <p class="vf-person-name">NAME</p>
+                <p class="vf-person-role">Administration / Operations</p>
+              </div>
+              <span class="vf-person-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </span>
+            </button>
+            <div class="vf-person-profile" id="person-4" aria-hidden="true">
+              <div class="vf-person-profile-inner">
+                <span class="vf-photo-tbd">PHOTO TBD</span>
+                <p class="vf-person-profile-name">NAME</p>
+                <p class="vf-person-profile-role">Administration / Operations</p>
+                <p class="vf-person-profile-bio">
+                  Short biography and relevant background to be added once confirmed.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04 — CONTACT
+         Left: contact info. Right: integrated-style map panel,
+         location text, Get Directions, and a minimal Name/Email/
+         Message form.
+         ========================================================= -->
+    <section class="vf-contact" id="contact" data-vf-section="04">
+      <div class="vf-contact-back">
+        <div class="vf-contact-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="container vf-contact-grid">
+        <div class="vf-contact-info">
+          <p class="vf-eyebrow reveal" data-vf-reveal>Let's Connect</p>
+          <h2 class="vf-contact-heading reveal" data-vf-reveal style="--d:.08s">
+            Let's connect.
+          </h2>
+          <p class="vf-contact-intro reveal" data-vf-reveal style="--d:.14s">
+            The best way to reach us is by email. If you would like to visit, our office is located in the area below.
+          </p>
+
+          <div class="vf-contact-cards">
+            <div class="vf-contact-card reveal" data-vf-reveal style="--d:.18s">
+              <span class="vf-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Email</h3>
+                <p><a href="mailto:hello@velocityforze.com">hello@velocityforze.com</a></p>
+              </div>
+            </div>
+
+            <div class="vf-contact-card reveal" data-vf-reveal style="--d:.24s">
+              <span class="vf-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Phone</h3>
+                <p><a href="tel:+00000000000">+00 000 000 0000</a></p>
+              </div>
+            </div>
+
+            <div class="vf-contact-card reveal" data-vf-reveal style="--d:.3s">
+              <span class="vf-contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Location</h3>
+                <p>Velocity Forze<br/>Bengaluru, India</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="vf-socials-label reveal" data-vf-reveal style="--d:.34s">
+            Follow along where available.
+          </p>
+          <div class="vf-socials reveal" data-vf-reveal style="--d:.38s">
+            <a href="#" class="vf-social" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </a>
+            <a href="#" class="vf-social" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="vf-map-area">
+          <div class="vf-map-panel reveal" data-vf-reveal style="--d:.1s">
+            <div class="vf-map-frame" id="vf-map-frame">
+              <iframe
+                title="Velocity Forze location"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=77.500%2C12.800%2C77.750%2C13.000&amp;layer=mapnik&amp;marker=12.900%2C77.625"
+                loading="lazy"
+                scrolling="no"
+                style="border:0; width:100%; height:100%;"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="vf-map-address">
+              <p>Bengaluru, India</p>
+              <a href="https://www.openstreetmap.org/directions?destination=12.900%2C77.625" class="vf-cta-ghost" data-vf-scroll target="_blank" rel="noopener">
+                Get Directions
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="vf-form-panel reveal" data-vf-reveal style="--d:.22s">
+            <form class="vf-form" id="vf-contact-form" novalidate>
+              <div class="vf-form-row">
+                <div class="vf-field">
+                  <label for="vf-name">Name</label>
+                  <input type="text" id="vf-name" name="name" autocomplete="name" placeholder="Your name" required />
+                </div>
+                <div class="vf-field">
+                  <label for="vf-email">Email</label>
+                  <input type="email" id="vf-email" name="email" autocomplete="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+              <div class="vf-field">
+                <label for="vf-message">Message</label>
+                <textarea id="vf-message" name="message" rows="4" placeholder="What's on your mind?" required></textarea>
+              </div>
+              <button class="vf-cta-primary" type="submit">
+                Send Message
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <p class="vf-form-note">We will reply when we can. This is a small, early-stage company.</p>
+            </form>
+
+            <div class="vf-form-success" id="vf-form-success" hidden>
+              <svg class="vf-success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <h3 class="vf-success-title">Message Sent</h3>
+              <p class="vf-success-text">Thank you. We'll be in touch when we're able.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FULL-SCREEN ABOUT LAYER
+       Opens from the EXPLORE ABOUT → button. Returns to the
+       prior scroll position on close.
+       ========================================================= -->
+  <div class="vf-about-layer" id="vf-about-layer" hidden>
+    <div class="vf-layer-backdrop" data-vf-close-about></div>
+    <div class="vf-layer-panel" role="dialog" aria-modal="true" aria-labelledby="vf-layer-title">
+      <div class="vf-layer-head">
+        <button class="vf-layer-close" data-vf-close-about aria-label="Close About" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="vf-layer-body">
+        <p class="vf-eyebrow">About Velocity Forze</p>
+        <h2 class="vf-layer-title" id="vf-layer-title">Velocity Forze is a stealth-mode technology company.</h2>
+
+        <p class="vf-layer-lead">
+          We are a stealth-mode startup working on a range of technology solutions for HoReCa and the AI-led industry.
+        </p>
+
+        <p class="vf-layer-body-text">
+          Velocity Forze is built around a simple idea: technology should be quiet, useful, and built for the
+          real world. We spend our time exploring ideas, solving hard problems, and building things that will
+          matter in the places people actually live and work.
+        </p>
+
+        <p class="vf-layer-body-text">
+          Right now, we are in stealth. That means we are heads-down building. We are not ready to share what
+          we are making, how it works, or when it will be ready. We will share more when we have something worth
+          showing.
+        </p>
+
+        <blockquote class="vf-layer-quote">
+          <p>We prefer reverence over hype, and patience over announcements.</p>
+        </blockquote>
+
+        <p class="vf-layer-body-text">
+          If you are curious, the right move is to wait. If you need to reach us, you can do that from the
+          contact section.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/framework.js"></script>
+</body>
+</html>

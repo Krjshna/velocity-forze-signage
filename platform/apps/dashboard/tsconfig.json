@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": false,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": { "@shared/*": ["../../packages/shared/src/*"], "@renderer/*": ["../../packages/renderer/src/*"] }
+  },
+  "include": ["src", "../../packages/shared/src", "../../packages/renderer/src"]
+}

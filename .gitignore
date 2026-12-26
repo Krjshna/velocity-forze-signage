@@ -1,0 +1,24 @@
+# Agent / workspace files (not part of the project)
+.freebuff/
+.cloud-attachments/
+
+# Unrelated local project folder
+four-of-us/
+
+# Logs
+*.log
+
+# Node
+node_modules/
+**/node_modules/
+
+# Environment files (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Platform: local database, uploaded media and build output
+platform/apps/api/data/
+platform/apps/api/storage/
+platform/apps/*/dist/
+platform/apps/*/.vite/

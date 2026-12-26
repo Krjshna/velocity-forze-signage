@@ -1,0 +1,11 @@
+.git
+.freebuff
+.cloud-attachments
+four-of-us
+*.log
+**/node_modules
+platform/apps/api/data
+platform/apps/api/storage
+platform/apps/*/dist
+platform/apps/*/.vite
+platform/.env

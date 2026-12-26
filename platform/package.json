@@ -1,0 +1,16 @@
+{
+  "name": "velocity-forze-signage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "node --watch apps/api/src/server.ts",
+    "start:api": "node apps/api/src/server.ts",
+    "build:dashboard": "npm run build -w @vf/dashboard",
+    "build:player": "npm run build -w @vf/player-web",
+    "build": "npm run build:dashboard && npm run build:player",
+    "test": "node --test apps/api/test/*.test.mjs"
+  },
+  "engines": { "node": ">=24.0.0" }
+}
