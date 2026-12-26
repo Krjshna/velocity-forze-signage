@@ -5,6 +5,9 @@
 # Unrelated local project folder
 four-of-us/
 
+# Local handoff notes
+DEPLOY_PROMPT_FOR_CODEX.md
+
 # Logs
 *.log
 
